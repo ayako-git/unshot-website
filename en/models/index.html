@@ -105,7 +105,7 @@
   if (faq) {
     var a = faq.cloneNode(true); a.textContent = label; a.setAttribute('href', href);
     faq.parentNode.insertBefore(a, faq);
-    var sync = function(){ a.setAttribute('class', faq.getAttribute('class')||''); a.setAttribute('style', faq.getAttribute('style')||''); };
+    var ref = Array.prototype.find.call(document.querySelectorAll('nav a'), function(x){ return /#get-started/.test(x.getAttribute('href')||''); }) || faq; var here = location.pathname.indexOf('/case-studies')>-1; var sync = function(){ a.setAttribute('class', ref.getAttribute('class')||''); a.setAttribute('style', ref.getAttribute('style')||''); if(here){ a.style.color='#f472b6'; } };
     window.addEventListener('scroll', sync, {passive:true}); sync();
   }
   // mobile menu: copy the FAQ row
