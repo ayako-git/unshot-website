@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ja/thanks/
+Disallow: /en/thanks/
+
+Sitemap: https://www.unshot.co/sitemap.xml
